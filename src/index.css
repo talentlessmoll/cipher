@@ -1,51 +1,80 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #1A0F0A;
-  --color-surface: #2D1B14;
-  --color-accent: #FFBF00;
-  --color-parchment: #EADBC8;
-  
-  --font-serif: "Playfair Display", serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-serif: "Newsreader", Georgia, Cambria, serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: var(--ca-paper);
+  --color-sheet: var(--ca-sheet);
+  --color-sunk: var(--ca-sunk);
+  --color-rule: var(--ca-rule);
+  --color-rule-strong: var(--ca-rule-strong);
+  --color-ink: var(--ca-ink);
+  --color-ink-muted: var(--ca-ink-muted);
+  --color-ink-soft: var(--ca-ink-soft);
+  --color-brass: var(--ca-brass);
+  --color-brass-soft: var(--ca-brass-soft);
+  --color-seal: var(--ca-seal);
+  --color-seal-soft: var(--ca-seal-soft);
+}
+
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+  --ca-paper: #f6f1e7;
+  --ca-sheet: #fffdf8;
+  --ca-sunk: #ede6d6;
+  --ca-rule: #d9cfba;
+  --ca-rule-strong: #bfb095;
+  --ca-ink: #1f1c17;
+  --ca-ink-muted: #554c3f;
+  --ca-ink-soft: #7f7361;
+  --ca-brass: #9f6714;
+  --ca-brass-soft: rgba(159, 103, 20, 0.11);
+  --ca-seal: #8f2d36;
+  --ca-seal-soft: rgba(143, 45, 54, 0.1);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ca-paper: #171412;
+  --ca-sheet: #211d19;
+  --ca-sunk: #13100e;
+  --ca-rule: #342d26;
+  --ca-rule-strong: #4d4237;
+  --ca-ink: #f3ecdf;
+  --ca-ink-muted: #c2b6a3;
+  --ca-ink-soft: #8e8170;
+  --ca-brass: #dfa244;
+  --ca-brass-soft: rgba(223, 162, 68, 0.14);
+  --ca-seal: #d86770;
+  --ca-seal-soft: rgba(216, 103, 112, 0.14);
 }
 
 @layer base {
-  body {
-    @apply bg-background text-parchment font-serif selection:bg-accent selection:text-background;
+  html, body {
+    background-color: var(--ca-paper);
+    color: var(--ca-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  * {
+    border-color: var(--ca-rule);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ca-seal);
+    outline-offset: 2px;
   }
 }
 
-@utility rivet-border {
-  @apply border-2 border-accent/30 relative;
-  box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
-  
-  &::before,
-  &::after {
-    content: '';
-    @apply absolute w-1.5 h-1.5 bg-accent/40 rounded-full border border-black/50;
-  }
+.ca-paper-grain {
+  background-image: radial-gradient(color-mix(in srgb, var(--ca-ink) 4%, transparent) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
-@utility mechanical-plate {
-  @apply bg-surface rivet-border p-4;
+@keyframes ca-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
-
-.custom-scrollbar::-webkit-scrollbar {
-  width: 4px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(255, 191, 0, 0.05);
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 191, 0, 0.2);
-  border-radius: 2px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 191, 0, 0.4);
-}
+.ca-fade { animation: ca-fade 200ms ease-out; }
